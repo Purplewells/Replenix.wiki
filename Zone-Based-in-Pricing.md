@@ -1,3 +1,14 @@
+In a retail solution like Replenix, the relationship between Price Zones, Price Events, and Cost Price Events is a structured flow that supports strategic pricing, procurement, and margin management. Here's how they tie together:
+
+## RELATIONSHIP OVERVIEW
+
+| Component        | Purpose                            | Scope                  | Tied To       |
+|------------------|-------------------------------------|-------------------------|---------------|
+| Price Zone       | Groups stores/locations for pricing | Sales / Stores / Regions | Price Events  |
+| Price Event      | Defines retail pricing changes      | Product × Price Zone    | Price Zones   |
+| Cost Price Event | Captures cost changes from vendors  | Product × Vendor        | Procurement   |
+
+
 ## 1. Jurisdiction-Based Pricing
 Stores within the same zone (e.g., province, tax jurisdiction, metro area) may share:
 
@@ -36,7 +47,7 @@ This is useful when SKU costs or demand vary across regions.
 - Targeted pricing strategies
 - Easier analytics by zone (e.g., pricing impact by region)
 
-#### Data Entities (TSQL)
+## 5. Data Entities (TSQL)
 A Price Zone is a logical grouping of stores or locations that should share the same retail price
 Examples:
 - Urban_HighIncome
@@ -116,3 +127,8 @@ CREATE TABLE Store (
     FOREIGN KEY (ZoneID) REFERENCES PriceZone(ZoneID)
 );
 ```
+
+## 6. Summary
+- Price Zones are used to roll out Price Events efficiently across grouped stores.
+- Cost Price Events can trigger or inform retail price changes via Price Events.
+The system allows upstream cost changes to cascade into downstream pricing strategy—with zone-based control.
