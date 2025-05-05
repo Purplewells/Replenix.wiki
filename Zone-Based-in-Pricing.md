@@ -1,6 +1,6 @@
 In a retail solution like Replenix, the relationship between Price Zones, Price Events, and Cost Price Events is a structured flow that supports strategic pricing, procurement, and margin management. Here's how they tie together:
 
-## RELATIONSHIP OVERVIEW
+## Relationship Overview
 
 | Component        | Purpose                            | Scope                  | Tied To       |
 |------------------|-------------------------------------|-------------------------|---------------|
