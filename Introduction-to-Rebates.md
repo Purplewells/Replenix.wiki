@@ -72,8 +72,6 @@ A rebate is a post-transaction financial incentive a vendor (supplier) offers to
 - Some rebates require compliance or sell-through  
 - Key tool for maximising back margin
 
----
-
 ## 🔄 Example Scenario
 
 | Component          | Description                                |
@@ -84,6 +82,31 @@ A rebate is a post-transaction financial incentive a vendor (supplier) offers to
 | Rebate Earned      | 600 × $1.50 = **$900**                     |
 | Outcome            | $900 accrued and paid or offset by vendor  |
 
----
+## Rebate Process Flow Diagram
+I provide a sequence diagram showcasing the various steps, actions, or activities to exemplify the process visually.
 
-To exemplify the process in a visual concept, I provide a sequence diagram showcasing the various steps, actions or activities
+```mermaid
+sequenceDiagram
+User->>SYSTEM: Submit Purchase Transactions
+SYS->>DB: Store ItemID, UOM, Quantity, Date
+loop For each transaction
+    SYS->>DB: Fetch Item_UOM conversion factor
+    SYS->>Rebate: Normalise Quantity to base UOM
+end
+
+SYS->>Rebate: Request applicable rebate for ItemID, Period
+Rebate->>DB: Lookup RebateProgram
+Rebate->>DB: Fetch RebateUOMs and RebateTiers
+
+Rebate->>DB: Fetch and normalise purchases within the date range
+Rebate->>Rebate: Aggregate normalised quantity
+
+alt Matches Tier
+    Rebate->>Rebate: Match to appropriate RebateTier
+    Rebate->>SYS: Return TotalQty and RebateAmount
+    SYS->>User: Display/Apply Earned Rebate
+else No eligible quantity
+    Rebate->>SYS: Return zero rebate
+    SYS->>User: Inform not eligible
+end
+```
