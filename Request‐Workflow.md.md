@@ -18,9 +18,7 @@ The requester submits a purchase request with item details and justification.
 # 🧾 Procurement & PO Creation
 
 ## Step 2: Create Purchase Order
-
 **Role**: Procurement Officer
-
 Upon reviewing the request, the procurement officer drafts a PO.
 
 ### Database Actions
@@ -51,3 +49,92 @@ The manager approves or rejects the PO.
 
 - Approval history should be logged.
 - Rejected POs may return to procurement for rework.
+
+# 📤 Vendor Engagement
+
+## Step 4: Send PO to Vendor
+
+**Role**: Procurement Officer
+
+After approval, the PO is sent to the vendor via email or system.
+
+### Database Actions
+
+- `SELECT` vendor contact info from `Vendor` table
+
+### Notes
+
+- Consider generating a PDF copy of the PO for emailing.
+- Vendor confirmation may be stored or logged.
+
+# 📦 Goods Delivery & Receipt
+
+## Step 5: Receive & Verify Delivery
+
+**Roles**: Vendor (delivers), Merchandiser (receives)
+
+The merchandiser inspects and confirms the delivery.
+
+### Database Action
+
+- `INSERT INTO PurchaseOrderReceived`
+
+### Notes
+
+- Partial deliveries should be supported.
+- Link receipt entry to merchandiser for accountability.
+
+# 💰 Finance & PO Closure
+
+## Step 6: Payment & Closure
+
+**Role**: Finance Department
+
+Payment is processed after goods receipt is confirmed.
+
+### Database Actions
+
+- Finance links payment to `PurchaseOrderHeader`
+- `UPDATE PurchaseOrderHeader SET Status = 'Closed'`
+
+### Notes
+
+- Ensure all line items are received before closure.
+- Trigger financial reports or accounting journal entries.
+
+# 📋 Tables Reference
+
+| Table Name              | Description                                                |
+|------------------------|------------------------------------------------------------|
+| `PurchaseOrderRequest` | Holds submitted purchase requisitions from requesters.     |
+| `PurchaseOrderHeader`  | Main PO record, linked to vendor and status fields.        |
+| `PurchaseOrderDetail`  | Line items per PO (items, quantity, price).                |
+| `Vendor`               | Master list of vendors.                                    |
+| `PurchaseOrderReceived`| Records confirmations of goods received.                   |
+| `Merchandiser`         | Staff user who verifies and accepts deliveries.            |
+
+# 📌 Business Rules
+
+- Only approved vendors may be assigned to a PO.
+- POs must be approved before sending to vendors.
+- Goods must be received before payment can proceed.
+- Partial delivery support must be enabled.
+- All PO updates must be logged with timestamp and user.
+
+# 🔐 Security & Audit
+
+## Role-Based Access
+
+| Role              | Permissions                        |
+|------------------|-------------------------------------|
+| Requester         | Create Purchase Requests            |
+| Procurement       | Create & Edit Purchase Orders       |
+| Approval Manager  | Approve or Reject Purchase Orders   |
+| Merchandiser      | Confirm Goods Receipt               |
+| Finance           | Process Payments & Close POs        |
+
+## Audit Logging
+
+- Track all status changes (Draft → Approved → Closed)
+- Log user actions (who approved, who received)
+- Use timestamps for all audit entries
