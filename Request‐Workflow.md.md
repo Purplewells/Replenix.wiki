@@ -138,3 +138,63 @@ Payment is processed after goods receipt is confirmed.
 - Track all status changes (Draft → Approved → Closed)
 - Log user actions (who approved, who received)
 - Use timestamps for all audit entries
+
+```mermaid
+sequenceDiagram
+    autonumber
+
+    participant Planner
+    participant Buyer
+    participant System
+    participant Supplier
+    participant Warehouse
+    participant Finance
+
+    %% PO Creation (Automated or Manual)
+    Planner->>System: 🛠️ Triggers Replenishment / Forecast Run
+    System->>System: ⚙️ Generates PO (Automated)
+    Buyer->>System: 🛠️ Optionally Creates PO Manually
+
+    %% PO Approval
+    System->>Buyer: ⚙️ Sends PO for Approval (Workflow)
+    Buyer->>System: 🛠️ Reviews & Approves PO
+    System->>System: ⚙️ Updates PO Status = 'Approved'
+
+    %% PO Transmission
+    System->>Supplier: ⚙️ Sends PO via EDI/XML
+    Supplier->>System: ⚙️ Acknowledges PO Receipt
+
+    %% Shipment and Receiving
+    Supplier->>Warehouse: ⚙️ Ships Goods
+    Warehouse->>System: 🛠️ Scans and Receives Goods
+    System->>System: ⚙️ Updates PO Details (Qty, Status)
+
+    %% Invoicing and 3-Way Matching
+    Supplier->>Finance: ⚙️ Sends Invoice
+    Finance->>System: 🛠️ Enters/Imports Invoice
+    System->>System: ⚙️ Performs 3-Way Match (PO vs GRN vs Invoice)
+    alt Match Successful
+        System->>Finance: ⚙️ Marks Invoice Ready for Payment
+    else Match Fails
+        System->>Buyer: ⚙️ Flags Exception
+        Buyer->>System: 🛠️ Reviews and Resolves
+    end
+
+    %% PO Closure
+    System->>System: ⚙️ Auto-closes PO if Fulfilled
+    System->>Buyer: ⚙️ Notifies PO Closed
+
+    %% PO Return (Variation)
+    Warehouse->>System: 🛠️ Initiates Return to Vendor (RTV)
+    System->>Supplier: ⚙️ Notifies Supplier of Return
+    System->>System: ⚙️ Adjusts Inventory and PO Record
+
+    %% PO Cancellation (Variation)
+    Buyer->>System: 🛠️ Cancels PO (before shipment)
+    System->>Supplier: ⚙️ Sends Cancellation Notice
+    System->>System: ⚙️ Updates PO Status = 'Cancelled'
+
+    %% Reporting
+    System->>Buyer: ⚙️ Generates Reconciliation / Exception Reports
+
+```
