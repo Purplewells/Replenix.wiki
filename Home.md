@@ -1,4 +1,26 @@
 # Welcome to the Replenix wiki!
+The product management process in Replenix follows an AGILE methodology of development lifecycle (SDLC) tailored to the unique needs of merchandising, supply chain and product retail planning. While internal specifics can vary across product lines (e.g., Demand Planning, Warehouse Management, Pricing), the general product management process flow in Replenix includes these core stages:
+
+## 🛒Product Management Lifecycle
+
+The Product Management Lifecycle (PML) refers to a structured approach that allows businesses, especially those in retail, CPG, and distribution, to manage a product's entire lifespan from introduction to discontinuation while ensuring accurate demand forecasts and inventory alignment.
+
+Replenix solution leverages AI, machine learning, and microservices to optimise forecast accuracy and inventory. The product management process encompasses the following core functionalities:
+
+### Core Functions and Capabilities
+
+| Capability                       | Description |
+|----------------------------------|-------------|
+| **Product Introduction Planning**    | Helps plan and model demand for new products using similar existing products, **attributes**, and **LFL comparisons**. |
+| **Lifecycle Phase Management**    | Manages product lifecycle phases (e.g., New, Active, Mature, Declining, Obsolete), with associated forecasting strategies for each stage. |
+| **Transition Management**         | Supports **product substitution and supersession** scenarios, helping migrate demand from an old product to its replacement. |
+| **Attribute-Based Forecasting**   | Uses product attributes (e.g., brand, category, price point) to generate forecasts when history is unavailable or unreliable. |
+| **Discontinuation Planning**      | Smooth phase-out with **demand fade curves**, ensuring leftover stock is minimized and promotions are aligned. |
+| **Hierarchical Forecasting**      | Works across product hierarchies—SKU, brand, category, or region—for more granular or aggregated insights. |
+| **Simulation & Scenario Analysis**| Allows planners to simulate the impact of product introductions or exits on demand and inventory. |
+| **Collaboration Support**         | Integrated workflows for planners, merchandisers, and supply chain managers to collaborate on product changes. |
+
+
 This flowchart aligns with processes from enterprise retail systems and supports scalable item lifecycle management.
 ```mermaid
 sequenceDiagram
