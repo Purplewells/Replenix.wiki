@@ -96,3 +96,23 @@ Final Allocation:
 - Protects source inventory from overdrawing with `QuantityOnHand >= AllocatedQty` logic.
 - Provides auditability and traceability via logs and transfer transactions.
 
+## 👨‍🎤 Post Distribution Process Data Flow 
+
+``` mermaid
+flowchart TD
+    A[Start: Post Distribution Request Received] --> B{RequestStatusID = 1?}
+    B -- No --> Z[Exit: No Action]
+    B -- Yes --> C[Fetch Eligible Transfer Allocation Rules]
+    C --> D[Calculate Initial Allocations Based on Transfer Ratios]
+    D --> E[Apply Min/Max Constraints per Rule]
+
+    E --> F{Remaining Qty to Allocate?}
+    F -- No --> G[Finalize Allocations]
+    F -- Yes --> H[Redistribute Remaining Qty Based on RoomForMore]
+
+    H --> G
+    G --> I[Update Allocations Table]
+    I --> J[Log Transactions]
+    J --> K[Update PostDistributionRequest Status to Allocated]
+    K --> L[End]
+```
