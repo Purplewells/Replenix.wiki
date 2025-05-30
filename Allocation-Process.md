@@ -46,5 +46,110 @@ The zusp_auto_allocate_transfers_in_revise_6 stored procedure executes the follo
 Transaction Management: The entire process runs within a database transaction. If an error occurs, the transaction is rolled back, ensuring data integrity.
 #### Auditing:
 * Success: Upon successfully completing the entire procedure, a detailed success log is written to dbo.AuditLog.
-* Failure: In case of any runtime error, the transaction is rolled back, and a comprehensive error log (including the error message) is inserted into dbo.AuditLog.
+* Failure: In case of any runtime error, the transaction is rolled back, and a comprehensive error log (including the error message) is inserted into the dbo.AuditLog.
 * Skipped Groups: As mentioned in step 4, groups for which no transfer lines could be generated are also logged.
+
+### 4. Comprehensive Data Model to Support Allocation Process
+``` mermaid
+erDiagram
+    TransferParameter {
+        int TransferParameterID PK
+        int ItemID FK
+        int SourceLocationID
+        int DestinationLocationID
+        decimal MinQuantity
+        decimal MaxQuantity
+        int LeadTime
+        int TransferAllocationRuleID FK
+        boolean IsActive
+        datetime EffectiveFromDate
+        datetime EffectiveToDate
+    }
+
+    StockLocations {
+        int ItemID PK,FK
+        int LocationID PK,FK
+        decimal QuantityOnhand
+    }
+
+    TransferAllocationRule {
+        int TransferAllocationRuleID PK
+        decimal TransferRatio
+    }
+
+    TransferHeader {
+        int TransferHeaderID PK
+        int SourceLocationID FK
+        int ReceivingLocationID FK
+        datetime ExpectedReceiptDate
+        int TransferStatusID
+        datetime CreatedDate
+        string CreatedBy
+    }
+
+    TransferHeaderParameter {
+        int TransferHeaderParameterID PK
+        int TransferHeaderID FK
+        int TransferParameterID FK
+        datetime CreatedDate
+        string CreatedBy
+    }
+
+    Manifest {
+        int ManifestID PK
+        int TransferHeaderID FK
+        datetime CreatedDate
+        string CreatedBy
+    }
+
+    Carton {
+        int CartonID PK
+        int TransferHeaderID FK
+        datetime CreatedDate
+        string CreatedBy
+    }
+
+    ManifestCarton {
+        int ManifestID PK,FK
+        int CartonID PK,FK
+    }
+
+    TransferLine {
+        int TransferLineID PK
+        int TransferHeaderID FK
+        int ItemID FK
+        decimal QtyRequested
+        datetime CreatedDate
+        string CreatedBy
+        int CartonID FK
+    }
+
+    AuditLog {
+        string Action
+        string ActionDescription
+        string ActionType
+        string EntityName
+        string EventType
+        datetime CreatedDate
+        string Details
+        string CreatedBy
+        string Module
+        boolean Success
+        string Message
+    }
+
+    TransferParameter ||--o{ StockLocations : "references"
+    TransferParameter ||--o{ TransferAllocationRule : "references"
+
+    TransferHeader ||--o{ TransferHeaderParameter : "linked to"
+    TransferParameter ||--o{ TransferHeaderParameter : "linked to"
+
+    TransferHeader ||--|{ Manifest : "has 1"
+    TransferHeader ||--o{ Carton : "has many"
+    TransferHeader ||--o{ TransferLine : "has many"
+    Manifest ||--o{ ManifestCarton : "includes"
+    Carton ||--o{ ManifestCarton : "is included in"
+    Carton ||--o{ TransferLine : "contains many"
+
+    %% AuditLog is a separate logging entity, not directly part of the core transfer flow relationships
+```
