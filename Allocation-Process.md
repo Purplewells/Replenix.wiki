@@ -35,16 +35,16 @@ The zusp_auto_allocate_transfers_in_revise_6 stored procedure executes the follo
 * If the calculated quantity is greater than zero, a temporary table (@TransferLines) with items and their requested quantities is created.
 #### Conditional Transfer Document Creation:
 * Crucially, a TransferHeader and its corresponding Manifest are ONLY created if the @TransferLines temporary table contains at least one item. This prevents the creation of empty or unnecessary transfer documents.
-* If no eligible items are found for a group, an entry is logged in dbo.AuditLog indicating that the group was skipped.
+* If no eligible items are found for a group, an entry is logged in dbo.AuditLog indicates that the group was skipped.
 #### Traceability Linkage:
 * Once a TransferHeader is created, entries are inserted into the dbo.TransferHeaderParameter junction table. This links the newly created * * TransferHeaderID to every TransferParameterID that belonged to the Source/Destination/LeadTime group from which the header was derived, ensuring full traceability.
-### Intelligent Carton Packing:
+#### Intelligent Carton Packing:
 * As TransferLine records are processed from the @TransferLines temporary table, they are assigned to Cartons.
 * A new Carton record is created every time the number of lines processed reaches the defined @CartonCapacity (e.g., 8 lines per carton).
 * Each Carton is linked to the TransferHeader and the Manifest via dbo.ManifestCarton.
 * Finalising Transfer Lines: Each TransferLine is inserted, linking it to the TransferHeader and its assigned Carton.
-Transaction Management: The entire process runs within a database transaction. If any error occurs, the transaction is rolled back, ensuring data integrity.
-### Auditing:
-* Success: Upon successful completion of the entire procedure, a detailed success log is written to dbo.AuditLog.
+Transaction Management: The entire process runs within a database transaction. If an error occurs, the transaction is rolled back, ensuring data integrity.
+#### Auditing:
+* Success: Upon successfully completing the entire procedure, a detailed success log is written to dbo.AuditLog.
 * Failure: In case of any runtime error, the transaction is rolled back, and a comprehensive error log (including the error message) is inserted into dbo.AuditLog.
 * Skipped Groups: As mentioned in step 4, groups for which no transfer lines could be generated are also logged.
