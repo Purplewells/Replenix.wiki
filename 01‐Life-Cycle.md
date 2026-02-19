@@ -1,5 +1,4 @@
-# Welcome to the Replenix wiki!
-The product management process at Replenix follows an AGILE development lifecycle (SDLC) tailored to the unique needs of merchandising, supply chain, and product retail planning. While internal specifics can vary across product lines (e.g., Demand Planning, Warehouse Management, Pricing), the general product management process flow in Replenix includes these core stages:
+The product management process at Replenix follows an agile development lifecycle (SDLC) tailored to the unique needs of merchandising, supply chain, and product retail planning. While internal specifics can vary across product lines (e.g., Demand Planning, Warehouse Management, Pricing), the general product management process flow in Replenix includes these core stages:
 
 ## 🛒Product Management Lifecycle
 
@@ -60,9 +59,9 @@ sequenceDiagram
 | **Actor / Service**     | **Description**                                                                 |
 |-------------------------|----------------------------------------------------------------------------------|
 | **Merchandiser**        | Initiates item setup and oversees lifecycle updates.                            |
-| **ItemService**         | Central service handling item master data creation, categorization, and updates.|
+| **ItemService**         | Central service handling item master data creation, categorisation, and updates.|
 | **TaxService**          | Applies and validates tax logic based on item category, vendor, or region.      |
-| **Price Service**        | Manages pricing setup including retail price, cost, and price events.           |
+| **Price Service**        | Manages pricing setup, including retail price, cost, and price events.           |
 | **Compliance Service**   | Validates compliance attributes like Waste Code, Shrink Rate, etc.              |
 | **Approval Workflow**    | Controls item state transitions like draft → approved → active.                 |
 | **ERP / WMS / POS**     | External systems consuming item data after approval for operations.             |
