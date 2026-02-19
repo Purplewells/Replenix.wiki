@@ -1,11 +1,11 @@
 # Welcome to the Replenix wiki!
-The product management process in Replenix follows an AGILE methodology of development lifecycle (SDLC) tailored to the unique needs of merchandising, supply chain and product retail planning. While internal specifics can vary across product lines (e.g., Demand Planning, Warehouse Management, Pricing), the general product management process flow in Replenix includes these core stages:
+The product management process at Replenix follows an AGILE development lifecycle (SDLC) tailored to the unique needs of merchandising, supply chain, and product retail planning. While internal specifics can vary across product lines (e.g., Demand Planning, Warehouse Management, Pricing), the general product management process flow in Replenix includes these core stages:
 
 ## 🛒Product Management Lifecycle
 
 The Product Management Lifecycle (PML) refers to a structured approach that allows businesses, especially those in retail, CPG, and distribution, to manage a product's entire lifespan from introduction to discontinuation while ensuring accurate demand forecasts and inventory alignment.
 
-Replenix solution leverages AI, machine learning, and microservices to optimise forecast accuracy and inventory. The product management process encompasses the following core functionalities:
+The Replenix solution intends to leverage AI, machine learning, and microservices to optimise forecast accuracy and inventory levels. The product management process encompasses the following core functionalities:
 
 ### Core Functions and Capabilities
 
@@ -20,8 +20,9 @@ Replenix solution leverages AI, machine learning, and microservices to optimise 
 | **Simulation & Scenario Analysis**| Allows planners to simulate the impact of product introductions or exits on demand and inventory. |
 | **Collaboration Support**         | Integrated workflows for planners, merchandisers, and supply chain managers to collaborate on product changes. |
 
-
-This flowchart aligns with processes from enterprise retail systems and supports scalable item lifecycle management.
+## System Interaction
+This sequence diagram shows how different parts of a system interact over time, step by step, in the order events occur. It addresses "Who talks to whom, and in what order". It is part of UML (Unified Modelling Language) and is widely used in system design, business analysis, and software architecture.
+This aligns with processes from enterprise retail systems and supports scalable item lifecycle management.
 ```mermaid
 sequenceDiagram
     participant Merchandiser
